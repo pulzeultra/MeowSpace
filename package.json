@@ -1,0 +1,15 @@
+{
+  "name": "meowspace",
+  "version": "1.0.0",
+  "description": "MeowSpace - Cat Social Network with Playwright automated tests",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.0.0",
+    "@types/node": "^26.6.11"
+  }
+}

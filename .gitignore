@@ -1,0 +1,22 @@
+# Node.js dependencies
+node_modules/
+
+# Playwright test results and reports
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Local browser data
+MeowSpace/meowspace-browser-data/
+
+# Environment variables (if used later)
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code local workspace settings
+.vscode/

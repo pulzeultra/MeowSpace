@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeowSpace - Cat Social Network</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🐾 <span>MeowSpace</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#cats">Cats</a>
+    <a href="#create">Create Post</a>
+    <a href="#messages" id="messagesNavLink">Messages <span id="unreadMessageBadge" class="unread-message-badge hidden" aria-label="Unread messages">0</span></a>
+    <a href="#profile">Profile</a>
+  </nav>
+  <div id="roleBadge" class="role-badge hidden" aria-label="Current role"></div>
+  <div class="header-actions">
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+    <button id="loginBtn" class="btn secondary">Log in</button>
+    <button id="logoutBtn" class="btn secondary hidden">Log out</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero page-section">
+  <div>
+    <span class="eyebrow">THE INTERNET'S COZIEST CAT COMMUNITY</span>
+    <h1>Where cats come to <span class="accent">meow.</span></h1>
+    <p>Share naps, judge humans, make friends and post extremely important cat content.</p>
+    <div class="hero-actions">
+      <button class="btn primary" data-scroll="#create">Create a post</button>
+      <button class="btn secondary" data-scroll="#cats">Meet the cats</button>
+    </div>
+  </div>
+  <div class="hero-cat">🐈‍⬛</div>
+</section>
+
+<section id="feed" class="content-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LATEST MEOWS</span>
+      <h2>Community feed</h2>
+    </div>
+    <select id="feedFilter" aria-label="Filter posts">
+      <option value="all">All posts</option>
+      <option value="photos">Photos</option>
+      <option value="questions">Questions</option>
+      <option value="stories">Stories</option>
+    </select>
+  </div>
+  <div id="feedList" class="feed-grid"></div>
+</section>
+
+
+<section id="messages" class="messages-section hidden" aria-label="Direct messages">
+  <div class="messages-window-heading">
+    <div class="messages-window-title">
+      <span class="eyebrow">A LITTLE MEOWMAIL</span>
+      <h2>Messages</h2>
+    </div>
+    <div class="messages-window-actions">
+      <button id="minimizeMessagesBtn" class="icon-btn" type="button" aria-label="Minimize messages" title="Minimize">−</button>
+      <button id="closeMessagesBtn" class="icon-btn" type="button" aria-label="Close messages" title="Close">×</button>
+    </div>
+  </div>
+  <div class="messages-layout card">
+    <div class="chat-panel">
+      <div class="chat-header">
+        <span id="chatAvatar" class="conversation-avatar">😸</span>
+        <div><strong id="chatName">Pixel</strong><span id="chatStatus">MeowSpace member</span></div>
+      </div>
+      <div class="message-display-wrap">
+        <div id="messageList" class="message-list" aria-live="polite" aria-label="Conversation messages"></div>
+        <div id="emojiPicker" class="emoji-picker hidden" role="group" aria-label="Choose an emoji">
+            <button type="button" class="emoji-option" aria-label="Grinning face">😀</button>
+            <button type="button" class="emoji-option" aria-label="Grinning face with big eyes">😃</button>
+            <button type="button" class="emoji-option" aria-label="Grinning face with smiling eyes">😄</button>
+            <button type="button" class="emoji-option" aria-label="Beaming face">😁</button>
+            <button type="button" class="emoji-option" aria-label="Grinning squinting face">😆</button>
+            <button type="button" class="emoji-option" aria-label="Grinning face with sweat">😅</button>
+            <button type="button" class="emoji-option" aria-label="Face with tears of joy">😂</button>
+            <button type="button" class="emoji-option" aria-label="Rolling on the floor laughing">🤣</button>
+            <button type="button" class="emoji-option" aria-label="Smiling face with tear">🥹</button>
+            <button type="button" class="emoji-option" aria-label="Smiling face">😊</button>
+            <button type="button" class="emoji-option" aria-label="Slightly smiling face">🙂</button>
+            <button type="button" class="emoji-option" aria-label="Upside down face">🙃</button>
+            <button type="button" class="emoji-option" aria-label="Winking face">😉</button>
+            <button type="button" class="emoji-option" aria-label="Smiling face with heart eyes">😍</button>
+            <button type="button" class="emoji-option" aria-label="Smiling face with hearts">🥰</button>
+            <button type="button" class="emoji-option" aria-label="Face blowing a kiss">😘</button>
+            <button type="button" class="emoji-option" aria-label="Face savoring food">😋</button>
+            <button type="button" class="emoji-option" aria-label="Smiling face with sunglasses">😎</button>
+            <button type="button" class="emoji-option" aria-label="Thinking face">🤔</button>
+            <button type="button" class="emoji-option" aria-label="Pleading face">🥺</button>
+            <button type="button" class="emoji-option" aria-label="Crying face">😢</button>
+            <button type="button" class="emoji-option" aria-label="Loudly crying face">😭</button>
+            <button type="button" class="emoji-option" aria-label="Angry face">😡</button>
+            <button type="button" class="emoji-option" aria-label="Face screaming in fear">😱</button>
+            <button type="button" class="emoji-option" aria-label="Sleeping face">😴</button>
+            <button type="button" class="emoji-option" aria-label="Rolling eyes">🙄</button>
+            <button type="button" class="emoji-option" aria-label="Hugging face">🤗</button>
+            <button type="button" class="emoji-option" aria-label="Neutral face">😐</button>
+            <button type="button" class="emoji-option" aria-label="Grimacing face">😬</button>
+            <button type="button" class="emoji-option" aria-label="Cat face">🐱</button>
+            <button type="button" class="emoji-option" aria-label="Grinning cat">😺</button>
+            <button type="button" class="emoji-option" aria-label="Smiling cat with open mouth">😸</button>
+            <button type="button" class="emoji-option" aria-label="Laughing cat">😹</button>
+            <button type="button" class="emoji-option" aria-label="Smiling cat with heart eyes">😻</button>
+            <button type="button" class="emoji-option" aria-label="Cat with wry smile">😼</button>
+            <button type="button" class="emoji-option" aria-label="Kissing cat">😽</button>
+            <button type="button" class="emoji-option" aria-label="Weary cat">🙀</button>
+            <button type="button" class="emoji-option" aria-label="Crying cat">😿</button>
+            <button type="button" class="emoji-option" aria-label="Pouting cat">😾</button>
+            <button type="button" class="emoji-option" aria-label="Cat">🐈</button>
+            <button type="button" class="emoji-option" aria-label="Black cat">🐈‍⬛</button>
+            <button type="button" class="emoji-option" aria-label="Paw prints">🐾</button>
+            <button type="button" class="emoji-option" aria-label="Red heart">❤️</button>
+            <button type="button" class="emoji-option" aria-label="Broken heart">💔</button>
+            <button type="button" class="emoji-option" aria-label="Thumbs up">👍</button>
+            <button type="button" class="emoji-option" aria-label="Clapping hands">👏</button>
+            <button type="button" class="emoji-option" aria-label="Sparkles">✨</button>
+            <button type="button" class="emoji-option" aria-label="Fire">🔥</button>
+        </div>
+      </div>
+      <form id="messageForm" class="message-form">
+        <div class="message-input-wrap">
+          <label class="sr-only" for="messageInput">Write a message</label>
+          <textarea id="messageInput" maxlength="1000" rows="3" placeholder="Write a message..." required></textarea>
+        </div>
+        <div class="message-form-actions">
+          <button id="toggleEmojiPickerBtn" class="btn primary emoji-toggle" type="button" aria-label="Add emoji" aria-expanded="false" title="Add emoji">😊</button>
+          <button class="btn primary" type="submit">Send message</button>
+        </div>
+        <p id="messageFormStatus" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="cats" class="content-section alt">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">DISCOVER</span>
+      <h2>Find a cat</h2>
+    </div>
+  </div>
+  <div class="search-row">
+    <input id="catSearch" type="search" placeholder="Search by cat name..." aria-label="Search cats">
+    <select id="personalityFilter" aria-label="Filter by personality">
+      <option value="all">All personalities</option>
+      <option value="chaotic">Chaotic</option>
+      <option value="sleepy">Sleepy</option>
+      <option value="friendly">Friendly</option>
+      <option value="grumpy">Grumpy</option>
+    </select>
+  </div>
+  <div id="catGrid" class="cat-grid"></div>
+  <p id="noCats" class="empty hidden">No cats found. They may be hiding in a cardboard box.</p>
+</section>
+
+<section id="create" class="content-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">SHARE SOMETHING</span>
+      <h2>Create a post</h2>
+    </div>
+  </div>
+  <form id="postForm" class="card form-card">
+    <label for="postCat">Cat name</label>
+    <input id="postCat" name="cat" required maxlength="30" placeholder="e.g. Luna">
+    <label for="postType">Post type</label>
+    <select id="postType" name="type" required>
+      <option value="">Choose a type...</option>
+      <option value="photos">Photo</option>
+      <option value="questions">Question</option>
+      <option value="stories">Story</option>
+    </select>
+    <div id="photoUploadGroup" class="hidden">
+      <label class="comment-photo-label upload-photo-button" for="postPhoto">📷 Add photo</label>
+      <input id="postPhoto" class="visually-hidden" name="photo" type="file" accept="image/*" aria-label="Choose a photo for your post">
+      <span id="postPhotoName" class="selected-photo-name hidden" aria-live="polite"></span>
+      <p class="field-hint">Choose an image file up to 2 MB. Photos are saved in this browser.</p>
+      <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
+        <img id="photoPreview" class="photo-preview" alt="Preview of the selected photo">
+        <button id="removePostPhoto" class="btn secondary remove-selected-photo" type="button">✕ Remove photo</button>
+      </div>
+    </div>
+    <label for="postText">What's happening?</label>
+    <textarea id="postText" name="text" required minlength="5" maxlength="280" placeholder="Tell the internet about your cat..."></textarea>
+    <label class="check-row"><input id="postPublic" type="checkbox" checked> Make this post public</label>
+    <button class="btn primary" type="submit">Publish meow</button>
+    <p id="postMessage" class="form-message" role="status"></p>
+  </form>
+</section>
+
+<section id="profile" class="content-section alt">
+  <div class="profile-layout">
+    <div class="profile-card card" id="profileCard">
+      <div class="avatar" id="profileAvatar">🐾</div>
+      <h2 id="profileName">Anonymous Cat</h2>
+      <p id="profileBio">Pawsing by incognito. Log in to show the world which cat you are!</p>
+      <p id="profileLoginHint" class="profile-login-hint">😼 Your identity is under the paw-veil until you log in.</p>
+      <button id="editProfileBtn" class="btn secondary hidden">Edit profile</button>
+    </div>
+    <div class="card stats">
+      <div><strong id="postCount">3</strong><span>Posts</span></div>
+      <div><strong id="friendCount">12</strong><span>Friends</span></div>
+      <div><strong id="likeCount">47</strong><span>Likes</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal-box">
+    <button class="close" data-close="loginModal" aria-label="Close login">×</button>
+    <h2 id="loginTitle">Log in to MeowSpace</h2>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" required placeholder="cat@example.com">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required minlength="6">
+      <button class="btn primary" type="submit">Log in</button>
+      <p class="login-hint">Member: cat@example.com / meow123<br>Admin: admin@meowspace.com / admin123</p>
+      <p id="loginMessage" class="form-message" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-box">
+    <button class="close" data-close="profileModal" aria-label="Close profile editor">×</button>
+    <h2 id="profileTitle">Edit profile</h2>
+    <form id="profileForm">
+      <label for="editName">Cat name</label>
+      <input id="editName" required maxlength="30">
+      <label for="editBio">Bio</label>
+      <textarea id="editBio" required maxlength="160"></textarea>
+      <label for="editAvatar">Avatar emoji</label>
+      <select id="editAvatar">
+        <option>😺</option><option>😸</option><option>😹</option><option>😻</option>
+        <option>😼</option><option>😽</option><option>🙀</option><option>😿</option>
+      </select>
+      <button class="btn primary" type="submit">Save profile</button>
+      <p id="profileMessage" class="form-message" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
